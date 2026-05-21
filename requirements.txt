@@ -1,0 +1,17 @@
+# Compatible baseline for InsightFace on Windows:
+# Use Python 3.11 (3.10/3.12 may work; 3.14 currently breaks wheel installs).
+numpy<2
+opencv-python>=4.10.0
+ultralytics>=8.3.0
+python-dotenv>=1.0.1
+python-telegram-bot>=21.0
+Pillow>=10.0.0
+
+# Face recognition stack
+insightface==0.7.3
+onnxruntime-gpu==1.25.1  # 1.18.x lacks sm_120 (Blackwell) support — RTX 5060 Ti needs >=1.20
+# CPU fallback if GPU runtime fails:
+# onnxruntime==1.25.1
+
+# PyTorch CUDA wheels are installed separately when needed, for example:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
